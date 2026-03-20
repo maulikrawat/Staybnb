@@ -1,0 +1,24 @@
+<% layout("/layouts/boilerplate") %>
+<div class="container mt-3">
+<h2>Posts in "<%= category %>" Category</h2>
+
+<% if (alisting && alisting.length > 0) { %>
+    <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1">
+        <% for(let listing of alisting){ %>
+            <a href="/listings/<%= listing._id %>" class="card-link">
+                <div class="card col listing-card m-2">
+                    <img class="card-img-top" src="<%= listing.image.url %>" alt="Card image cap" style="height:18rem; object-fit:cover;">
+                    <div class="card-body">
+                        <p class="card-text-title"><%= listing.title %></p>
+                        <p class="card-text"><i class="fa fa-inr"></i>
+                            <%= listing.price.toLocaleString("en-IN") %>/night
+                        </p>
+                    </div>
+                </div>
+            </a>
+        <% } %>
+    </div>
+<% } else { %>
+    <p>No listings found in this category.</p>
+<% } %>
+</div>
